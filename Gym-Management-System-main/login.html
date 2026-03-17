@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | FitClub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #111317;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      color: white;
+    }
+
+    .login-container {
+      background-color: #1f2125;
+      padding: 2.5rem;
+      border-radius: 15px;
+      width: 350px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(249, 172, 84, 0.3);
+    }
+
+    h2 {
+      color: #f9ac54;
+      margin-bottom: 1.5rem;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 0.9rem;
+      margin: 0.7rem 0;
+      border: none;
+      border-radius: 8px;
+      background-color: #35373b;
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .input-field:focus {
+      background-color: #404349;
+      border: 1px solid #f9ac54;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 0.9rem;
+      margin-top: 1rem;
+      background-color: #f9ac54;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #d79447;
+    }
+
+    .error {
+      color: #ff5c5c;
+      font-size: 0.9rem;
+      margin-top: 0.8rem;
+      display: none;
+    }
+
+    .footer-text {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: #d1d5db;
+    }
+
+    .footer-text a {
+      color: #f9ac54;
+      text-decoration: none;
+    }
+
+    .footer-text a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>Welcome Back 💪</h2>
+    <p>Login to continue your fitness journey</p>
+    <form id="loginForm">
+      <input type="text" id="username" class="input-field" placeholder="Username" required />
+      <input type="password" id="password" class="input-field" placeholder="Password" required />
+      <button type="submit" class="btn">Login</button>
+      <p id="errorMsg" class="error">Invalid username or password!</p>
+    </form>
+    <p class="footer-text">
+      Don't have an account? <a href="signup.html">Sign up</a>
+    </p>
+  </div>
+
+  <script>
+    // Simple Login Validation (you can replace with backend later)
+    const form = document.getElementById("loginForm");
+    const errorMsg = document.getElementById("errorMsg");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      // Dummy credentials (change as needed)
+      const validUser = "admin";
+      const validPass = "12345";
+
+      if (username === validUser && password === validPass) {
+        // Save login flag in browser storage
+        localStorage.setItem("isLoggedIn", "true");
+        window.location.href = "index.html";
+      } else {
+        errorMsg.style.display = "block";
+      }
+    });
+  </script>
+</body>
+</html>

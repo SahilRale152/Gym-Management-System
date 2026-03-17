@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up | FitClub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .signup-container {
+      max-width: 500px;
+      margin: 50px auto;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      backdrop-filter: blur(10px);
+      color: white;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      font-size: 16px;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #ff4500;
+    }
+
+    .btn-signup {
+      width: 100%;
+      padding: 12px;
+      background: #ff4500;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn-signup:hover {
+      background: #ff5722;
+    }
+
+    .error-message {
+      color: #ff4444;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .success-message {
+      color: #00C851;
+      margin-top: 10px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav__logo"><h2 style="color:white;">GYM</h2></div>
+    <ul class="nav__links">
+      <li class="link"><a href="index.html">Home</a></li>
+      <li class="link"><a href="login.html">Login</a></li>
+    </ul>
+  </nav>
+
+  <div class="signup-container">
+    <h2>Create Your Account 💪</h2>
+    <p>Join our fitness community today!</p>
+    
+    <form id="signupForm">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" required>
+      </div>
+      
+      <button type="submit" class="btn-signup">Sign Up</button>
+    </form>
+    
+    <div id="messageBox"></div>
+    
+    <p style="text-align: center; margin-top: 20px;">
+      Already have an account? <a href="login.html" style="color: #ff4500;">Login here</a>
+    </p>
+  </div>
+
+  <script>
+    document.getElementById('signupForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const messageBox = document.getElementById('messageBox');
+      
+      if (password !== confirmPassword) {
+        messageBox.innerHTML = '<div class="error-message">Passwords do not match!</div>';
+        return;
+      }
+      
+      const formData = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value,
+        password: password
+      };
+      
+      try {
+        const response = await fetch('http://localhost:5000/api/users/signup', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(formData)
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok) {
+          messageBox.innerHTML = '<div class="success-message">✅ Registration successful! Redirecting to login...</div>';
+          setTimeout(() => {
+            window.location.href = 'login.html';
+          }, 2000);
+        } else {
+          messageBox.innerHTML = `<div class="error-message">❌ ${data.message}</div>`;
+        }
+      } catch (error) {
+        console.error('Signup Error:', error);
+        messageBox.innerHTML = '<div class="error-message">⚠️ Connection error. Please try again.</div>';
+      }
+    });
+  </script>
+</body>
+</html>
